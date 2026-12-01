@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+	{
+		question: 'How much should an emergency fund be?',
+		answer:
+			'Many financial planners suggest three to six months of essential living costs. Essential costs include rent or mortgage, food, utilities, insurance, transport, and minimum debt payments. The right amount depends on how stable your income is and how many people rely on it.',
+	},
+	{
+		question: 'Where should I keep an emergency fund?',
+		answer:
+			'Keep it somewhere easy to reach but separate from everyday spending, such as a savings account. Account terms, fees, and deposit insurance differ by country and bank, so check them before you open an account.',
+	},
+	{
+		question: 'How long will it take to build one?',
+		answer:
+			'Divide your target by the amount you can save each month. A $9,000 fund at $300 per month takes 30 months. Use the calculator on the home page to try different monthly amounts and see the timeline.',
+	},
+];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((faq) => ({
+		'@type': 'Question',
+		name: faq.question,
+		acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+	})),
+};
+---
+
+<Layout
+	title="Emergency Fund Guide: How Much to Save and How Long It Takes"
+	description="How much to keep in an emergency fund, where to keep it, and how long it takes to build one, with a simple timeline calculation."
+	path="/emergency-fund-guide/"
+>
+	<article class="mx-auto max-w-[720px]">
+		<p class="eyebrow mb-4">Guide</p>
+		<h1 class="text-[40px] font-semibold leading-[44px] tracking-[-2px] text-ink">Emergency fund guide</h1>
+		<p class="mt-4 text-[16px] leading-[24px] text-body">
+			An emergency fund is money set aside for unexpected costs, such as a car repair, a medical bill, or a period without income. This guide explains how to choose a target and how to reach it.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Choose a target</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			Add up your monthly essential costs. Multiply that total by the number of months you want covered. A common starting point is three months. Households with variable income or one earner often aim for six.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Set a monthly amount</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			Divide the target by the months you want to take to reach it. If the amount feels too high, extend the timeline or start with a smaller goal, such as one month of costs, and build from there.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Keep it separate</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			Mixing an emergency fund with everyday spending makes it easy to lose track of the balance. A separate account, even one with a small balance, makes the fund easier to protect.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Frequently asked questions</h2>
+		<div class="mt-6 flex flex-col gap-4">
+			{faqs.map((faq) => (
+				<details class="card p-5">
+					<summary class="cursor-pointer text-[16px] font-medium text-ink">{faq.question}</summary>
+					<p class="mt-3 text-[16px] leading-[24px] text-body">{faq.answer}</p>
+				</details>
+			))}
+		</div>
+	</article>
+
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+</Layout>

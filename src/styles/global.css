@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Design tokens from DESIGN.md (Claude-style warm editorial system). */
+@theme {
+	--color-canvas: #faf9f5;
+	--color-canvas-elevated: #ffffff;
+	--color-ink: #141413;
+	--color-body: #3d3d3a;
+	--color-body-strong: #252523;
+	--color-mute: #6c6a64;
+	--color-mute-soft: #8e8b82;
+	--color-hairline: #e6dfd8;
+	--color-hairline-soft: #ebe6df;
+	--color-surface-soft: #f5f0e8;
+	--color-surface-card: #efe9de;
+	--color-surface-cream-strong: #e8e0d2;
+	--color-surface-dark: #181715;
+	--color-surface-dark-elevated: #252320;
+	--color-on-dark: #faf9f5;
+	--color-on-dark-soft: #a09d96;
+	--color-primary: #cc785c;
+	--color-primary-active: #a9583e;
+	--color-primary-disabled: #e6dfd8;
+	--color-link: #cc785c;
+	--color-error: #c64545;
+	--color-success: #5db872;
+
+	--font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--font-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+	[hidden] {
+		display: none !important;
+	}
+
+	body {
+		background-color: var(--color-canvas);
+		color: var(--color-body);
+		font-family: var(--font-sans);
+		line-height: 1.55;
+	}
+
+	/* Display headings use the serif voice from the design system. */
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		font-weight: 500;
+		color: var(--color-ink);
+	}
+
+	a {
+		color: var(--color-link);
+	}
+}
+
+@layer components {
+	/* Primary CTA: coral fill, 8px radius, 40px height. */
+	.btn-primary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 40px;
+		padding: 0 20px;
+		border-radius: 8px;
+		background: var(--color-primary);
+		color: #ffffff;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.btn-primary:hover {
+		background: var(--color-primary-active);
+	}
+
+	/* Feature and content card: one step darker than the canvas. */
+	.card {
+		background: var(--color-surface-card);
+		border: 1px solid var(--color-hairline);
+		border-radius: 12px;
+	}
+
+	.field {
+		width: 100%;
+		min-width: 0;
+		background: var(--color-canvas);
+		border: 1px solid var(--color-hairline);
+		border-radius: 8px;
+		padding: 10px 14px;
+		font-size: 14px;
+		line-height: 20px;
+		color: var(--color-ink);
+	}
+
+	.field:focus {
+		outline: 2px solid rgba(204, 120, 92, 0.25);
+		outline-offset: 0;
+		border-color: var(--color-primary);
+	}
+
+	/* Small uppercase label above a section. */
+	.eyebrow {
+		font-family: var(--font-sans);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 16px;
+		letter-spacing: 1.5px;
+		text-transform: uppercase;
+		color: var(--color-mute);
+	}
+}

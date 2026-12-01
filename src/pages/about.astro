@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+---
+
+<Layout
+	title="About Free Savings Calculator"
+	description="About Free Savings Calculator, a free tool that shows how long a savings goal takes and how much to save each month."
+	path="/about/"
+>
+	<article class="mx-auto max-w-[720px]">
+		<p class="eyebrow mb-4">About</p>
+		<h1 class="text-[40px] font-semibold leading-[44px] tracking-[-2px] text-ink">About {site.name}</h1>
+		<p class="mt-4 text-[16px] leading-[24px] text-body">
+			{site.name} is a free tool for planning savings. Enter a goal and the money you already have, then see either how long the goal will take or how much to save each month.
+		</p>
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">What the calculator does</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			It works out the timeline or the monthly amount, and it can include an optional annual interest rate. The calculation runs in your browser. The site does not store the numbers you enter.
+		</p>
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Limits</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			Results are estimates. They assume a fixed interest rate and regular deposits at the end of each month. Real savings accounts can change their rates, and fees or taxes are not included. This site does not give financial advice.
+		</p>
+	</article>
+</Layout>

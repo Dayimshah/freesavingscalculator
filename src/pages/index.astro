@@ -1,0 +1,352 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+	{
+		question: 'How long will my savings last?',
+		answer:
+			'Divide the balance by the amount you withdraw each year. $50,000 with $5,000 withdrawn each year lasts 10 years if the money earns nothing. If it earns 3% a year, with withdrawals taken at the end of each year, it lasts about 12 years.',
+	},
+	{
+		question: 'How long will retirement savings last?',
+		answer:
+			'Start with the yearly amount you need from savings, not your total spending. If you need $30,000 a year and a pension pays $10,000, your savings must cover $20,000 a year. On an $800,000 balance, that is a 2.5% withdrawal. The 4% first-year withdrawal often cited as a guideline would be $32,000 here, so 2.5% sits below it. Returns and inflation still change the result.',
+	},
+	{
+		question: 'How long will my retirement savings last with inflation?',
+		answer:
+			'Inflation raises your costs, so withdrawals need to grow too. Work with the real return: (1 + interest rate) ÷ (1 + inflation rate) − 1. With 5% interest and 3% inflation, the real return is about 1.94%. A $500,000 balance with $25,000 withdrawn in today\'s money lasts about 25.5 years at that real return, where the withdrawal stays fixed in real terms.',
+	},
+	{
+		question: 'How much interest will my savings earn?',
+		answer:
+			'Simple interest is the balance times the annual rate, so $10,000 at 4% earns $400 in one year. With monthly compounding, the same $10,000 earns about $407 in year one and about $2,210 over five years. Enter your rate in the calculator above to see the figure for your own goal.',
+	},
+	{
+		question: 'How can I avoid paying tax on savings?',
+		answer:
+			'Use accounts that your country\'s tax rules already shelter. Common examples are retirement accounts, where tax is deferred or avoided on contributions or growth, and tax-free savings accounts with an annual limit. You can also keep interest within any personal tax allowance. Reporting your income accurately is required. Hiding income from the tax authority is tax evasion, and it is illegal.',
+	},
+	{
+		question: 'How does a high-yield savings account work?',
+		answer:
+			'A high-yield savings account pays a higher rate than a standard one. On $10,000, a 4.5% rate earns $450 a year, while a 0.5% rate earns $50. Before opening one, check the rate, any minimum balance, the number of withdrawals allowed, and whether the bank is covered by deposit insurance where you live.',
+	},
+	{
+		question: 'What is compound interest?',
+		answer:
+			'Compound interest is interest earned on earlier interest. $1,000 at 10% earns $100 in year one, then $110 in year two, because year two earns 10% on $1,100. This calculator adds interest every month, so a 10% annual rate is applied as 10% ÷ 12 each month.',
+	},
+	{
+		question: 'Does the calculator include taxes or fees?',
+		answer:
+			'No. It does not subtract taxes, bank fees, or inflation. To estimate them, lower the rate you enter. If your interest is taxed at 20%, a 4% rate becomes 3.2% after tax, so enter 3.2%. Fees work the same way: subtract the yearly fee, as a percentage of your balance, from the rate.',
+	},
+];
+
+const appSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebApplication',
+	name: 'Savings Calculator',
+	url: 'https://freesavingscalculator.com/',
+	applicationCategory: 'FinanceApplication',
+	operatingSystem: 'Any',
+	description: 'Free online savings calculator for savings goals, monthly deposits, and compound interest.',
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((faq) => ({
+		'@type': 'Question',
+		name: faq.question,
+		acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+	})),
+};
+---
+
+<Layout
+	title="Savings Calculator: Free Online Tool for Savings Goals"
+	description="Use this free savings calculator to see how long your savings goal takes or how much to save each month. Includes monthly and compound interest options."
+	path="/"
+>
+	<section class="mb-12 pt-4">
+		<div class="mx-auto max-w-[1200px]">
+			<p class="eyebrow mb-4">Savings planner</p>
+			<h1 class="max-w-[760px] text-[44px] leading-[1.05] tracking-[-1.5px] text-ink sm:text-[64px]">
+				Savings Calculator
+			</h1>
+			<p class="mt-4 max-w-[560px] text-[16px] leading-[24px] text-body">
+				Enter your goal and savings details to see how long it takes, or how much to save each month.
+			</p>
+		</div>
+	</section>
+
+	<section class="card p-6 sm:p-8">
+		<form id="savings-form" class="grid gap-5 sm:grid-cols-2" novalidate>
+			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				Savings goal ($)
+				<input id="goal" type="number" min="1" step="any" value="10000" required class="field" />
+			</label>
+
+			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				Money you already have ($)
+				<input id="current" type="number" min="0" step="any" value="0" required class="field" />
+			</label>
+
+			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				What do you want to find?
+				<select id="mode" class="field">
+					<option value="time">How long it takes (I know my monthly savings)</option>
+					<option value="monthly">How much to save each month (I have a deadline)</option>
+				</select>
+			</label>
+
+			<label id="monthly-field" class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				Monthly savings ($)
+				<input id="monthly" type="number" min="0" step="any" value="200" required class="field" />
+			</label>
+
+			<label id="deadline-field" hidden class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				Deadline (months)
+				<input id="deadline" type="number" min="1" step="1" value="24" class="field" />
+			</label>
+
+			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				Annual interest rate (%, optional)
+				<input id="rate" type="number" min="0" step="any" value="0" class="field" />
+			</label>
+
+			<div class="sm:col-span-2">
+				<button type="submit" class="btn-primary cursor-pointer">Calculate</button>
+			</div>
+		</form>
+
+		<div id="error" class="mt-6 hidden rounded-[6px] border border-[#ffd6d6] bg-[#fff5f5] p-3 text-[14px] text-error" role="alert"></div>
+
+		<div id="result" class="mt-8 hidden rounded-[12px] border border-hairline bg-canvas p-6" aria-live="polite">
+			<p class="eyebrow mb-2">Your result</p>
+			<p id="result-main" class="text-[20px] font-semibold leading-[28px] tracking-[-0.4px] text-ink"></p>
+			<dl class="mt-5 grid gap-4 text-[14px] sm:grid-cols-3">
+				<div><dt class="text-mute">Total you deposit</dt><dd id="result-saved" class="mt-1 font-semibold text-ink"></dd></div>
+				<div><dt class="text-mute">Interest earned</dt><dd id="result-interest" class="mt-1 font-semibold text-ink"></dd></div>
+				<div><dt class="text-mute">Months</dt><dd id="result-months" class="mt-1 font-semibold text-ink"></dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="mt-12 max-w-[720px] text-[14px] leading-[20px] text-mute">
+		<p>This calculator is for planning only. It assumes you add money at the end of each month and that the interest rate stays the same.</p>
+	</section>
+
+	<article class="mt-16 max-w-[720px] text-[16px] leading-[24px] text-body">
+		<p class="eyebrow mb-4">About this tool</p>
+		<h2 class="text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">What is a savings calculator?</h2>
+		<p class="mt-3">
+			A savings calculator estimates how your money grows over time. You enter the amount you have now, the amount you add each month, and an optional annual interest rate. The tool then shows how long a savings goal will take, or how much you need to save each month to reach it by a deadline. This free savings calculator runs in your browser, so the numbers you type are not sent to a server.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">How this online savings calculator works</h2>
+		<p class="mt-3">
+			Choose one of two modes. In "How long it takes" mode, you enter a savings goal, the money you already have, and the amount you can save each month. Each month the calculator adds interest to your balance, then adds your deposit, and it stops when the balance reaches the goal. In "How much to save each month" mode, you enter a deadline in months, and the tool works out the monthly deposit needed.
+		</p>
+		<p class="mt-3">
+			The result is easy to check by hand. Without interest, the monthly amount is the gap between your goal and your savings, divided by the number of months. A $6,000 goal with $0 saved and 24 months to go needs $250 per month.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Monthly savings calculator for a steady habit</h2>
+		<p class="mt-3">
+			Most people save from each paycheck rather than in one lump sum. A monthly savings calculator shows how small, regular deposits add up. Saving $200 a month reaches $10,000 in 50 months with no interest, which is 4 years and 2 months. Try two or three amounts to find one your budget can support for the whole period. A deposit you can keep making each month usually does more than a plan you abandon after three months.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Compound savings calculator: how interest builds</h2>
+		<p class="mt-3">
+			Compound interest is interest earned on earlier interest. This tool applies interest every month, so an annual rate of 4% is used as 4% divided by 12 each month. On $10,000 at 4%, one year of monthly compounding earns about $407, compared with $400 from simple interest. The gap grows over longer periods, which is why starting early matters. Enter a rate in the field above to see the effect on your own goal.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">High yield savings calculator: comparing account rates</h2>
+		<p class="mt-3">
+			A high yield savings account pays a higher interest rate than a standard savings account. To compare two accounts, run the calculator once with each advertised rate and compare the results side by side. Rates change, so confirm the current rate with the bank before you open an account. The calculator does not include fees or taxes. If either applies to your account, enter a lower rate to estimate the result after those costs.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Simple savings calculator for a quick estimate</h2>
+		<p class="mt-3">
+			Leave the interest rate at 0 to use the tool as a simple savings calculator. This gives a fast timeline based only on your deposits, which is useful for a first estimate. When you have a rough answer, add a realistic rate and see how much interest changes the result.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Retirement savings calculator for building a balance</h2>
+		<p class="mt-3">
+			A retirement savings calculator helps you plan how much to set aside before you stop working. Enter your current retirement balance as the starting amount, the amount you plan to add each month, and an expected annual return. The tool shows how long it takes to reach a target, or how much you need to add each month to get there by a set date. This calculator models saving, not withdrawals. For how long savings will last once you start drawing on them, read the questions below.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Free savings calculator with no sign-up</h2>
+		<p class="mt-3">
+			This free savings calculator has no account, no subscription, and no fee to use. You can change any number and recalculate as often as you like, and the result appears on the page immediately. Because nothing is stored, you can test many scenarios without leaving data behind.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Who can use a savings calculator</h2>
+		<p class="mt-3">
+			Anyone with a savings goal can use this tool. Common goals include an emergency fund, a down payment, a car, a holiday, a school fund, or a retirement balance. Students, families, and retirees can all use the same inputs. The results are estimates for planning, so treat them as a starting point rather than a promise.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Limits to keep in mind</h2>
+		<p class="mt-3">
+			The calculator assumes you deposit at the end of each month and that the interest rate stays the same for the whole period. It does not include taxes, bank fees, inflation, or changes in your income. Savings rates change, and returns on other investments vary from year to year. Review your plan at least once a year and update the numbers when your rate or budget changes.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Tips for using the savings calculator well</h2>
+		<p class="mt-3">
+			Start with the goal you really need, and set a deadline that matches it. Round your monthly deposit down to an amount you can keep up with, even in a slow month. Compare two or three monthly amounts before you choose one. Recalculate whenever your rate, income, or goal changes, so your plan stays current.
+		</p>
+		<p class="mt-3">
+			Use the calculator to decide what is realistic, then set up an automatic transfer on payday so the deposit happens without a decision each month. Keep the savings in a separate account so it is easier to leave alone until you reach the goal.
+		</p>
+	</article>
+
+	<section class="mt-16 max-w-[720px]">
+		<p class="eyebrow mb-4">FAQ</p>
+		<h2 class="text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Frequently asked questions</h2>
+		<div class="mt-6 flex flex-col gap-4">
+			{faqs.map((faq) => (
+				<details class="card p-5">
+					<summary class="cursor-pointer text-[16px] font-medium text-ink">{faq.question}</summary>
+					<p class="mt-3 text-[16px] leading-[24px] text-body">{faq.answer}</p>
+				</details>
+			))}
+		</div>
+	</section>
+
+	<script>
+		const form = document.getElementById('savings-form') as HTMLFormElement;
+		const modeSelect = document.getElementById('mode') as HTMLSelectElement;
+		const monthlyField = document.getElementById('monthly-field') as HTMLElement;
+		const deadlineField = document.getElementById('deadline-field') as HTMLElement;
+		const errorBox = document.getElementById('error') as HTMLElement;
+		const resultBox = document.getElementById('result') as HTMLElement;
+		const resultMain = document.getElementById('result-main') as HTMLElement;
+		const resultSaved = document.getElementById('result-saved') as HTMLElement;
+		const resultInterest = document.getElementById('result-interest') as HTMLElement;
+		const resultMonths = document.getElementById('result-months') as HTMLElement;
+
+		const MAX_MONTHS = 1200; // 100 years
+		const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+		function num(id: string): number {
+			return Number((document.getElementById(id) as HTMLInputElement).value);
+		}
+
+		function describeMonths(total: number): string {
+			const years = Math.floor(total / 12);
+			const months = total % 12;
+			const parts: string[] = [];
+			if (years > 0) parts.push(`${years} year${years === 1 ? '' : 's'}`);
+			if (months > 0 || years === 0) parts.push(`${months} month${months === 1 ? '' : 's'}`);
+			return parts.join(' ');
+		}
+
+		// Month-by-month simulation: interest is added first, then the monthly deposit.
+		// Returns the month the goal is first reached and the balance at that month.
+		function monthsToGoal(goal: number, start: number, monthly: number, annualRate: number): { months: number; balance: number } | null {
+			if (start >= goal) return { months: 0, balance: start };
+			const i = annualRate / 100 / 12;
+			let balance = start;
+			for (let t = 1; t <= MAX_MONTHS; t++) {
+				balance = balance * (1 + i) + monthly;
+				if (balance >= goal) return { months: t, balance };
+			}
+			return null;
+		}
+
+		// Monthly deposit needed so the balance reaches the goal after a set number of months.
+		function monthlyNeeded(goal: number, start: number, months: number, annualRate: number): number {
+			const i = annualRate / 100 / 12;
+			const growth = Math.pow(1 + i, months);
+			const remaining = goal - start * growth;
+			if (remaining <= 0) return 0;
+			if (i === 0) return remaining / months;
+			return (remaining * i) / (growth - 1);
+		}
+
+		// Closed-form balance after `months` of deposits, with interest compounded monthly.
+		function balanceAfter(start: number, monthly: number, months: number, annualRate: number): number {
+			const i = annualRate / 100 / 12;
+			if (i === 0) return start + monthly * months;
+			const growth = Math.pow(1 + i, months);
+			return start * growth + monthly * ((growth - 1) / i);
+		}
+
+		function showError(message: string) {
+			errorBox.textContent = message;
+			errorBox.classList.remove('hidden');
+			resultBox.classList.add('hidden');
+		}
+
+		function showResult(main: string, start: number, monthly: number, months: number, balance: number) {
+			const deposits = monthly * months;
+			resultMain.textContent = main;
+			resultSaved.textContent = money.format(deposits);
+			resultInterest.textContent = money.format(Math.max(0, balance - start - deposits));
+			resultMonths.textContent = String(months);
+			errorBox.classList.add('hidden');
+			resultBox.classList.remove('hidden');
+		}
+
+		function syncMode() {
+			const monthlyMode = modeSelect.value === 'monthly';
+			monthlyField.hidden = monthlyMode;
+			deadlineField.hidden = !monthlyMode;
+		}
+
+		modeSelect.addEventListener('change', syncMode);
+		syncMode();
+
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			const goal = num('goal');
+			const start = num('current');
+			const rate = num('rate');
+
+			if (!Number.isFinite(goal) || goal <= 0) return showError('Enter a savings goal greater than zero.');
+			if (!Number.isFinite(start) || start < 0) return showError('Enter zero or more for the money you already have.');
+			if (!Number.isFinite(rate) || rate < 0) return showError('Enter zero or more for the interest rate.');
+
+			if (modeSelect.value === 'time') {
+				const monthly = num('monthly');
+				if (!Number.isFinite(monthly) || monthly < 0) return showError('Enter zero or more for monthly savings.');
+				if (monthly === 0 && start < goal && rate === 0) {
+					return showError('With no monthly savings and no interest, the goal will never be reached.');
+				}
+
+				const found = monthsToGoal(goal, start, monthly, rate);
+				if (found === null) {
+					return showError('At these numbers the goal is not reached within 100 years. Try a higher monthly amount.');
+				}
+				showResult(
+					`You will reach your goal in ${describeMonths(found.months)}.`,
+					start,
+					monthly,
+					found.months,
+					found.balance,
+				);
+			} else {
+				const months = Math.floor(num('deadline'));
+				if (!Number.isFinite(months) || months < 1 || months > MAX_MONTHS) {
+					return showError('Enter a deadline of at least 1 month.');
+				}
+				const monthly = monthlyNeeded(goal, start, months, rate);
+				showResult(
+					`Save ${money.format(monthly)} per month to reach your goal in ${describeMonths(months)}.`,
+					start,
+					monthly,
+					months,
+					balanceAfter(start, monthly, months, rate),
+				);
+			}
+		});
+	</script>
+
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
+	<script type="application/ld+json" slot="head" set:html={JSON.stringify(appSchema)} />
+</Layout>

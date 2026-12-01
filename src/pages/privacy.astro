@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+---
+
+<Layout
+	title="Privacy Policy"
+	description="How Free Savings Calculator handles your data, including what the calculator stores and which outside services the site loads."
+	path="/privacy/"
+>
+	<article class="mx-auto max-w-[720px]">
+		<p class="eyebrow mb-4">Legal</p>
+		<h1 class="text-[40px] font-semibold leading-[44px] tracking-[-2px] text-ink">Privacy policy</h1>
+		<p class="mt-4 text-[14px] text-mute">Last updated: {site.lastUpdated}</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Numbers you enter</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			The savings amounts, deadlines, and interest rates you type into the calculator are used only to work out the result on your screen. They are not sent to our servers, and they are not saved.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Outside services</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			The site loads the Inter, Cormorant Garamond, and JetBrains Mono fonts from Google Fonts. When your browser downloads the font, Google receives your IP address and browser details, as with any web request. Google's own privacy policy describes how it handles that data.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Analytics and advertising</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			This site does not currently use analytics or advertising cookies. If that changes, this page will be updated before the change goes live.
+		</p>
+
+		<h2 class="mt-12 text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-ink">Contact</h2>
+		<p class="mt-3 text-[16px] leading-[24px] text-body">
+			Questions about this policy can go to the address on our <a href="/contact/" class="text-link underline">contact page</a>.
+		</p>
+	</article>
+</Layout>

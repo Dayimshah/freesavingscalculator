@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Page not found"
+	description="This page does not exist. Return to the Free Savings Calculator."
+	path="/404.html"
+	noindex={true}
+>
+	<section class="mx-auto max-w-[720px] py-16 text-center">
+		<p class="eyebrow mb-4">Error 404</p>
+		<h1 class="text-[40px] font-semibold leading-[44px] tracking-[-2px] text-ink">Page not found</h1>
+		<p class="mt-4 text-[16px] leading-[24px] text-body">The page you asked for does not exist.</p>
+		<a href="/" class="btn-primary mt-8">Back to the calculator</a>
+	</section>
+</Layout>

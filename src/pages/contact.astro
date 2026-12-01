@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site';
+---
+
+<Layout
+	title="Contact Free Savings Calculator"
+	description="How to contact Free Savings Calculator with questions, feedback, or corrections."
+	path="/contact/"
+>
+	<article class="mx-auto max-w-[720px]">
+		<p class="eyebrow mb-4">Contact</p>
+		<h1 class="text-[40px] font-semibold leading-[44px] tracking-[-2px] text-ink">Contact us</h1>
+		<p class="mt-4 text-[16px] leading-[24px] text-body">
+			Send questions, feedback, or corrections about the calculator or the guides.
+		</p>
+		{site.contactEmail ? (
+			<p class="mt-6 text-[16px] text-ink">
+				Email: <a href={`mailto:${site.contactEmail}`} class="text-link underline">{site.contactEmail}</a>
+			</p>
+		) : (
+			<p class="mt-6 rounded-[12px] border border-hairline bg-canvas-elevated p-4 text-[14px] text-mute">
+				The contact email address has not been added yet.
+			</p>
+		)}
+	</article>
+</Layout>

@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	path?: string;
+	noindex?: boolean;
+}
+
+const { title, description, path = '/', noindex = false } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
+// Add links here as each page is created, so no nav link points to a missing page.
+const navLinks: { href: string; label: string }[] = [
+	{ href: '/how-to-calculate-savings-goal/', label: 'Guide' },
+	{ href: '/emergency-fund-guide/', label: 'Emergency Fund' },
+	{ href: '/about/', label: 'About' },
+	{ href: '/contact/', label: 'Contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="savingscalculator" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Free Savings Calculator" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
+		<meta property="og:locale" content="en_US" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+		/>
+
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<slot name="head" />
+	</head>
+	<body class="min-h-screen flex flex-col">
+		<header class="border-b border-hairline bg-canvas">
+			<div class="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6">
+				<a href="/" class="flex items-center gap-2 font-display text-[20px] font-medium text-ink no-underline sm:text-[22px]">
+					<Logo size={30} />
+					<span>Free Savings Calculator</span>
+				</a>
+				<nav aria-label="Main">
+					<ul class="flex flex-wrap items-center gap-x-1 gap-y-0 text-[14px] text-body">
+						{navLinks.map((link) => (
+							<li><a href={link.href} class="rounded-full px-2 py-1 text-body no-underline hover:text-ink sm:px-3">{link.label}</a></li>
+						))}
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main class="mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 sm:px-6 sm:py-16">
+			<slot />
+		</main>
+
+		<footer class="bg-surface-dark text-[14px] text-on-dark-soft">
+			<div class="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-6 py-12">
+				<p class="text-on-dark-soft">&copy; {new Date().getFullYear()} Free Savings Calculator</p>
+				<ul class="flex flex-wrap gap-4">
+					<li><a href="/privacy/" class="text-on-dark no-underline hover:text-primary">Privacy</a></li>
+					<li><a href="/terms/" class="text-on-dark no-underline hover:text-primary">Terms</a></li>
+					<li><a href="/about/" class="text-on-dark no-underline hover:text-primary">About</a></li>
+					<li><a href="/contact/" class="text-on-dark no-underline hover:text-primary">Contact</a></li>
+				</ul>
+			</div>
+		</footer>
+	</body>
+</html>
