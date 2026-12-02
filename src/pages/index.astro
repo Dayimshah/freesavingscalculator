@@ -86,12 +86,28 @@ const faqSchema = {
 	<section class="card p-6 sm:p-8">
 		<form id="savings-form" class="grid gap-5 sm:grid-cols-2" novalidate>
 			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
-				Savings goal ($)
+				Currency
+				<select id="currency" class="field">
+					<option value="USD">$ US Dollar (USD)</option>
+					<option value="EUR">€ Euro (EUR)</option>
+					<option value="GBP">£ British Pound (GBP)</option>
+					<option value="CAD">$ Canadian Dollar (CAD)</option>
+					<option value="AUD">$ Australian Dollar (AUD)</option>
+					<option value="JPY">¥ Japanese Yen (JPY)</option>
+					<option value="INR">₹ Indian Rupee (INR)</option>
+					<option value="CNY">¥ Chinese Yuan (CNY)</option>
+					<option value="CHF">CHF Swiss Franc (CHF)</option>
+					<option value="NZD">$ New Zealand Dollar (NZD)</option>
+				</select>
+			</label>
+
+			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
+				<span id="goal-label">Savings goal</span>
 				<input id="goal" type="number" min="1" step="any" value="10000" required class="field" />
 			</label>
 
 			<label class="flex flex-col gap-2 text-[14px] font-medium text-ink">
-				Money you already have ($)
+				<span id="current-label">Money you already have</span>
 				<input id="current" type="number" min="0" step="any" value="0" required class="field" />
 			</label>
 
@@ -104,7 +120,7 @@ const faqSchema = {
 			</label>
 
 			<label id="monthly-field" class="flex flex-col gap-2 text-[14px] font-medium text-ink">
-				Monthly savings ($)
+				<span id="monthly-label">Monthly savings</span>
 				<input id="monthly" type="number" min="0" step="any" value="200" required class="field" />
 			</label>
 
@@ -230,7 +246,42 @@ const faqSchema = {
 		const resultMonths = document.getElementById('result-months') as HTMLElement;
 
 		const MAX_MONTHS = 1200; // 100 years
-		const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+		let currentCurrency = 'USD';
+		let money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+		const currencySelect = document.getElementById('currency') as HTMLSelectElement;
+		const goalLabel = document.getElementById('goal-label') as HTMLElement;
+		const currentLabel = document.getElementById('current-label') as HTMLElement;
+		const monthlyLabel = document.getElementById('monthly-label') as HTMLElement;
+
+		function updateCurrency() {
+			currentCurrency = currencySelect.value;
+			const locale = currentCurrency === 'USD' ? 'en-US' :
+				currentCurrency === 'EUR' ? 'de-DE' :
+				currentCurrency === 'GBP' ? 'en-GB' :
+				currentCurrency === 'CAD' ? 'en-CA' :
+				currentCurrency === 'AUD' ? 'en-AU' :
+				currentCurrency === 'JPY' ? 'ja-JP' :
+				currentCurrency === 'INR' ? 'en-IN' :
+				currentCurrency === 'CNY' ? 'zh-CN' :
+				currentCurrency === 'CHF' ? 'de-CH' :
+				'en-NZ';
+			money = new Intl.NumberFormat(locale, { style: 'currency', currency: currentCurrency });
+			
+			const symbol = currentCurrency === 'USD' || currentCurrency === 'CAD' || currentCurrency === 'AUD' || currentCurrency === 'NZD' ? '$' :
+				currentCurrency === 'EUR' ? '€' :
+				currentCurrency === 'GBP' ? '£' :
+				currentCurrency === 'JPY' || currentCurrency === 'CNY' ? '¥' :
+				currentCurrency === 'INR' ? '₹' :
+				currentCurrency === 'CHF' ? 'CHF' : '$';
+
+			goalLabel.textContent = `Savings goal (${symbol})`;
+			currentLabel.textContent = `Money you already have (${symbol})`;
+			monthlyLabel.textContent = `Monthly savings (${symbol})`;
+		}
+
+		currencySelect.addEventListener('change', updateCurrency);
+		updateCurrency();
 
 		function num(id: string): number {
 			return Number((document.getElementById(id) as HTMLInputElement).value);
